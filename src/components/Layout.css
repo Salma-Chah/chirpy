@@ -1,0 +1,41 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout__header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.layout__body {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.layout__main {
+  min-width: 0;
+}
+
+.layout__sidebar {
+  position: sticky;
+  top: 5.5rem;
+}
+
+@media (max-width: 820px) {
+  .layout__body {
+    grid-template-columns: 1fr;
+  }
+
+  .layout__sidebar {
+    position: static;
+  }
+}

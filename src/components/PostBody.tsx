@@ -1,3 +1,5 @@
+import "./PostBody.css";
+
 interface PostBodyProps {
   content: string;
 }

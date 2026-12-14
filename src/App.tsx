@@ -1,15 +1,14 @@
 import { Feed } from "./components/Feed";
 import { Header } from "./components/Header";
-import { posts } from "./data/seed";
+import { Layout } from "./components/Layout";
+import { Sidebar } from "./components/Sidebar";
+import { posts, users } from "./data/seed";
 
 function App() {
   return (
-    <>
-      <Header />
-      <main>
-        <Feed posts={posts} />
-      </main>
-    </>
+    <Layout header={<Header />} sidebar={<Sidebar users={users} />}>
+      <Feed posts={posts} />
+    </Layout>
   );
 }
 
