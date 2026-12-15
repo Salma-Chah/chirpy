@@ -19,70 +19,68 @@ const bob: User = {
 const chloe: User = {
   id: "u-3",
   username: "chloe",
-  displayName: "Chloé Bernard",
+  displayName: "Chloé Nguyen",
   avatarUrl: "",
-  bio: "Architecte cloud & fan de TypeScript.",
+  bio: "UX designer. Les marges, c'est sacré.",
 };
 
 const david: User = {
   id: "u-4",
   username: "david",
-  displayName: "David Morel",
+  displayName: "David Petit",
   avatarUrl: "",
-  bio: "Designer UI/UX, amateur de typographie.",
+  bio: "Étudiant M2 MBDS.",
 };
 
 export const users: User[] = [alice, bob, chloe, david];
 
+export const currentUser: User = david;
+
+// Du plus récent au plus ancien, comme un vrai fil d'actualité.
 export const posts: Post[] = [
   {
-    id: "p-1",
-    kind: "text",
+    id: "p-5",
     author: alice,
-    content: "Premier post sur Chirpy !",
-    createdAt: "2026-12-14T08:30:00Z",
-    likes: 42,
-    comments: 3,
+    content: "Rappel : une key stable, pas l'index.",
+    createdAt: "2026-12-14T15:20:00Z",
+    likes: 12,
+    comments: 1,
+    likedByMe: true,
+  },
+  {
+    id: "p-4",
+    author: david,
+    content: "npm run build passe du premier coup. Je n'y crois pas.",
+    createdAt: "2026-12-14T13:05:00Z",
+    likes: 25,
+    comments: 5,
+    likedByMe: false,
+  },
+  {
+    id: "p-3",
+    author: chloe,
+    content: "Un composant, une responsabilité. Le reste, c'est de la composition.",
+    createdAt: "2026-12-14T10:45:00Z",
+    likes: 18,
+    comments: 2,
+    likedByMe: false,
   },
   {
     id: "p-2",
-    kind: "text",
     author: bob,
     content: "JSX, c'est juste du JavaScript.",
     createdAt: "2026-12-14T09:10:00Z",
     likes: 7,
     comments: 0,
+    likedByMe: false,
   },
   {
-    id: "p-3",
-    kind: "text",
-    author: chloe,
-    content:
-      "Un composant par fichier, des props bien typées et zéro any : la base d'un projet React maintenable.",
-    createdAt: "2026-12-13T16:45:00Z",
-    likes: 19,
-    comments: 5,
-  },
-  {
-    id: "p-4",
-    kind: "image",
-    author: david,
-    content:
-      "On vient de finaliser la maquette de Chirpy : trois zones, une grille claire et des cartes bien aérées.",
-    imageUrl: "/chirpy-mockup.svg",
-    imageAlt: "Aperçu de la maquette en trois zones de Chirpy",
-    createdAt: "2026-12-11T14:20:00Z",
-    likes: 28,
-    comments: 4,
-  },
-  {
-    id: "p-5",
-    kind: "text",
+    id: "p-1",
     author: alice,
-    content:
-      "Rappel du jour : n'oubliez pas la prop key sur vos listes .map(), React vous remerciera.",
-    createdAt: "2026-12-14T10:50:00Z",
-    likes: 15,
-    comments: 2,
+    content: "Premier post sur Chirpy !",
+    createdAt: "2026-12-14T08:30:00Z",
+    likes: 42,
+    comments: 3,
+    likedByMe: true,
   },
 ];

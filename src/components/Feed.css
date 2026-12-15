@@ -1,19 +1,19 @@
 .feed {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
-.feed--empty {
-  background-color: var(--color-surface);
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 3rem 1.5rem;
+/* État vide : un message, pas une zone blanche */
+.feed-empty {
+  padding: var(--space-6) var(--space-5);
+  border: 2px dashed var(--c-border);
+  border-radius: var(--radius-lg);
   text-align: center;
+  color: var(--c-text-muted);
 }
 
-.feed__empty-message {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: 1rem;
+.feed-empty__title {
+  font-weight: 500;
+  color: var(--c-text);
 }

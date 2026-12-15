@@ -1,38 +1,48 @@
+/* Trois zones : en-tête en haut, fil au centre, barre latérale à droite.
+   Sous 900 px, une seule colonne : la barre latérale passe sous le fil. */
 .layout {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas:
+    "header header"
+    "main sidebar";
+  gap: var(--space-5);
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 var(--space-5) var(--space-6);
 }
 
 .layout__header {
+  grid-area: header;
   position: sticky;
   top: 0;
   z-index: 10;
-}
-
-.layout__body {
-  width: 100%;
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 1.5rem 1rem 3rem;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 310px;
-  gap: 1.5rem;
-  align-items: start;
+  padding: var(--space-4) 0;
+  background: color-mix(in srgb, var(--c-bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--c-border);
 }
 
 .layout__main {
-  min-width: 0;
+  grid-area: main;
+  min-width: 0; /* évite qu'un mot très long élargisse la colonne */
 }
 
 .layout__sidebar {
+  grid-area: sidebar;
   position: sticky;
-  top: 5.5rem;
+  top: 96px;
+  align-self: start;
 }
 
-@media (max-width: 820px) {
-  .layout__body {
-    grid-template-columns: 1fr;
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "header"
+      "main"
+      "sidebar";
+    padding: 0 var(--space-4) var(--space-5);
   }
 
   .layout__sidebar {

@@ -8,15 +8,7 @@ interface AvatarProps {
 
 export function Avatar({ user, size = 48 }: AvatarProps) {
   if (user.avatarUrl) {
-    return (
-      <img
-        className="avatar"
-        src={user.avatarUrl}
-        alt=""
-        width={size}
-        height={size}
-      />
-    );
+    return <img className="avatar" src={user.avatarUrl} alt="" width={size} height={size} />;
   }
 
   const initials = user.displayName
@@ -28,7 +20,7 @@ export function Avatar({ user, size = 48 }: AvatarProps) {
   return (
     <span
       className="avatar avatar--initials"
-      style={{ width: size, height: size }}
+      style={{ width: size, height: size, fontSize: size * 0.38 }}
       aria-hidden="true"
     >
       {initials}

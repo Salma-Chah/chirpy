@@ -1,18 +1,83 @@
+/* =========================================================
+   Chirpy — styles globaux
+   1. Tokens (couleurs, espacements, rayons, ombres)
+   2. Mode sombre
+   3. Base (reset léger, typographie, focus)
+   4. Boutons réutilisables (.btn)
+   5. Utilitaires
+   Les styles propres à un composant vivent à côté de lui
+   (PostCard.css, Layout.css…).
+   ========================================================= */
+
+/* 1. Tokens ------------------------------------------------ */
 :root {
-  --color-bg: #f1f5f9;
-  --color-surface: #ffffff;
-  --color-border: #e2e8f0;
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-accent: #0284c7;
-  --color-accent-hover: #0369a1;
-  --color-accent-soft: #e0f2fe;
+  --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --c-bg: #f4f4f6;
+  --c-surface: #ffffff;
+  --c-text: #323232;
+  --c-text-muted: #6b6a66;
+  --c-border: #e6e6ea;
+
+  --c-primary: #d83771; /* action principale : poster, liker */
+  --c-primary-hover: #c22e63;
+  --c-primary-soft: #fff0f5;
+  --c-on-primary: #ffffff; /* texte sur fond primaire */
+
+  --c-accent: #454391; /* informations secondaires, initiales */
+  --c-accent-soft: #f0f0fe;
+
+  --c-warning: #b45309;
+  --c-error: #b3261e;
+  --c-focus: rgba(120, 126, 238, 0.55);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
   --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-full: 9999px;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(50, 50, 50, 0.05), 0 2px 8px rgba(50, 50, 50, 0.06);
+  --shadow-md: 0 4px 16px rgba(50, 50, 50, 0.1);
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration: 160ms;
+
+  color-scheme: light dark;
 }
 
+/* 2. Mode sombre : suit le réglage du système ------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: #15151c;
+    --c-surface: #1f1f29;
+    --c-text: #ededf2;
+    --c-text-muted: #a6a6b5;
+    --c-border: #30303d;
+
+    --c-primary: #ff5996;
+    --c-primary-hover: #ff7aab;
+    --c-primary-soft: #3a1f2c;
+    --c-on-primary: #1a1a22; /* le rose clair demande un texte foncé */
+
+    --c-accent: #acb0f5;
+    --c-accent-soft: #2a2950;
+
+    --c-warning: #f5a524;
+    --c-error: #ff8a80;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* 3. Base -------------------------------------------------- */
 *,
 *::before,
 *::after {
@@ -21,26 +86,125 @@
 
 body {
   margin: 0;
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    Helvetica,
-    Arial,
-    sans-serif;
+  font-family: var(--font);
+  font-size: 16px;
   line-height: 1.5;
-  color: var(--color-text);
-  background-color: var(--color-bg);
+  color: var(--c-text);
+  background: var(--c-bg);
   -webkit-font-smoothing: antialiased;
 }
 
-img {
-  max-width: 100%;
-  display: block;
+h1,
+h2,
+h3,
+p {
+  margin: 0;
 }
 
-button {
+button,
+input,
+textarea,
+select {
   font: inherit;
+  color: inherit;
+}
+
+/* Un anneau de focus visible au clavier, jamais supprimé */
+:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+/* 4. Boutons ----------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
   cursor: pointer;
+  transition:
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--c-primary-hover);
+}
+
+.btn--outline {
+  background: transparent;
+  border-color: var(--c-border);
+  color: var(--c-text);
+}
+
+.btn--outline:hover:not(:disabled) {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+
+/* État actif d'un bouton bascule (ex. « Suivi ») */
+.btn--outline[aria-pressed="true"] {
+  background: var(--c-accent-soft);
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--c-text-muted);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+
+.btn--sm {
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+/* 5. Utilitaires ------------------------------------------- */
+
+/* Masqué à l'écran, lu par les lecteurs d'écran (ex. label d'un champ de recherche) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Respecte « Réduire les animations » du système */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
