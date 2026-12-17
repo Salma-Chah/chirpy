@@ -24,7 +24,7 @@ Dans un second terminal :
 npm run dev
 ```
 
-Ouvrir http://localhost:5173. L'API écoute sur http://localhost:3001. Facultatif : copier `.env.example` en `.env.local` si l'adresse de l'API doit changer. Aucun jeton de développement n'est requis.
+Ouvrir http://127.0.0.1:3000. L'API écoute sur http://localhost:3001. Facultatif : copier `.env.example` en `.env.local` si l'adresse de l'API doit changer. Aucun jeton de développement n'est requis.
 
 Comptes fictifs du backend : alice / alice123 et bob / bob123. Il est aussi possible de créer un compte.
 

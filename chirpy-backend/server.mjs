@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 
 const PORT = Number(process.env.PORT ?? 3001);
 const DELAY_MS = Number(process.env.DELAY_MS ?? 400);
-const ALLOWED_ORIGIN = "http://localhost:5173";
+const ALLOWED_ORIGIN = process.env.FRONTEND_ORIGIN ?? "http://127.0.0.1:3000";
 
 // ---------------------------------------------------------------------------
 // Utilisateurs (le mot de passe ne sort jamais du serveur : voir publicUser)

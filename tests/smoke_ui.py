@@ -9,12 +9,12 @@ with sync_playwright() as p:
     errors=[]
     page.on("pageerror", lambda err: errors.append(str(err)))
     def path(x):
-        expect(page).to_have_url("http://localhost:5173"+x)
+        expect(page).to_have_url("http://127.0.0.1:3000"+x)
     def login(user,pw):
         page.locator("#login-username").fill(user)
         page.locator("#login-password").fill(pw)
         page.get_by_role("button",name="Se connecter").click()
-    page.goto("http://localhost:5173/profile/bob")
+    page.goto("http://127.0.0.1:3000/profile/bob")
     path("/login")
     login("alice","wrong")
     expect(page.get_by_text("Identifiants invalides")).to_be_visible()
@@ -25,7 +25,7 @@ with sync_playwright() as p:
     page.reload()
     path("/profile/bob")
     expect(page.get_by_role("heading",name="Bob Diallo")).to_be_visible()
-    page.goto("http://localhost:5173/login")
+    page.goto("http://127.0.0.1:3000/login")
     path("/feed")
     page.locator("#new-post").fill("Test intégration Chirpy")
     page.get_by_role("button",name="Poster",exact=True).click()
@@ -80,10 +80,10 @@ with sync_playwright() as p:
     expect(page.get_by_role("link",name=f"@{username}")).to_be_visible()
     page.get_by_role("link",name=f"@{username}").click()
     expect(page.get_by_text("Aucun post pour l'instant")).to_be_visible()
-    page.goto("http://localhost:5173/nonexistent")
+    page.goto("http://127.0.0.1:3000/nonexistent")
     expect(page.get_by_text("Page introuvable")).to_be_visible()
     page.evaluate("localStorage.setItem('chirpy.token', 'invalid-token')")
-    page.goto("http://localhost:5173/feed")
+    page.goto("http://127.0.0.1:3000/feed")
     path("/login")
     assert not errors, errors
     print("PASS: redirection protégée, mauvais mot de passe, session F5, profil demandé, route visiteur, création/édition/like/favori/après F5, suppression, changement de compte, inscription et erreurs, profil vide, 404, token invalide")
