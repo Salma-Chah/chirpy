@@ -8,16 +8,10 @@ interface SuggestionListProps {
   onToggleFollow: (userId: string) => void;
 }
 
-export function SuggestionList({
-  users,
-  followedIds,
-  onToggleFollow,
-}: SuggestionListProps) {
+export function SuggestionList({ users, followedIds, onToggleFollow }: SuggestionListProps) {
   return (
     <section className="suggestions" aria-labelledby="suggestions-title">
-      <h2 id="suggestions-title" className="suggestions__title">
-        Qui suivre
-      </h2>
+      <h2 id="suggestions-title" className="suggestions__title">Qui suivre</h2>
       <ul className="suggestions__list">
         {users.map((user) => (
           <li key={user.id}>

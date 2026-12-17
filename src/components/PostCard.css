@@ -51,3 +51,29 @@
   white-space: pre-wrap; /* respecte les retours à la ligne saisis */
   overflow-wrap: anywhere; /* coupe les URL et mots très longs */
 }
+
+/* --- Mode édition (E2) --- */
+.post-card__edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.post-card__edit-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.post-card__edit-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* --- Erreur de suppression (E1) --- */
+.post-card__error {
+  font-size: 14px;
+  color: var(--c-error);
+}

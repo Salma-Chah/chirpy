@@ -17,3 +17,18 @@
   font-weight: 500;
   color: var(--c-text);
 }
+
+/* Chargement et erreur du fil */
+.feed-status {
+  padding: var(--space-5);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+  text-align: center;
+  color: var(--c-text-muted);
+}
+
+.feed-status--error {
+  border-color: color-mix(in srgb, var(--c-error) 35%, transparent);
+  color: var(--c-error);
+}

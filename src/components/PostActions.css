@@ -1,5 +1,6 @@
 .post-actions {
   display: flex;
+  align-items: center;
   gap: var(--space-2);
   margin-left: calc(-1 * var(--space-3)); /* aligne l'icône sur le texte du post */
 }
@@ -21,12 +22,17 @@
     color var(--duration) var(--ease);
 }
 
-.post-actions__btn:hover {
+.post-actions__btn:hover:not(:disabled) {
   background: var(--c-primary-soft);
   color: var(--c-primary);
 }
 
-/* Jour 2 : bouton like actif → <button aria-pressed={post.likedByMe}> */
+.post-actions__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Boutons bascule actifs (like et favori) */
 .post-actions__btn[aria-pressed="true"] {
   color: var(--c-primary);
 }
@@ -42,11 +48,15 @@
   }
 }
 
-.post-actions__btn--delete {
+/* Actions réservées à l'auteur (modifier, supprimer), poussées à droite */
+.post-actions__owner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
   margin-left: auto;
 }
 
-.post-actions__btn--delete:hover {
+.post-actions__btn--danger:hover:not(:disabled) {
   background: color-mix(in srgb, var(--c-error) 12%, transparent);
   color: var(--c-error);
 }

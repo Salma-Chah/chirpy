@@ -14,6 +14,5 @@ export interface Post {
   likes: number;
   comments: number;
   likedByMe: boolean;
+  favoritedByMe?: boolean;
 }
-
-export type SortMode = "recent" | "popular";

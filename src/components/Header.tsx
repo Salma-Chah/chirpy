@@ -1,22 +1,21 @@
 import "./Header.css";
 
 interface HeaderProps {
-  followedCount: number;
+  followingCount: number;
 }
 
-export function Header({ followedCount }: HeaderProps) {
+export function Header({ followingCount }: HeaderProps) {
   return (
     <div className="header">
-      <span className="header__logo" aria-hidden="true">
-        C
-      </span>
-      <div className="header__brand">
+      <span className="header__logo" aria-hidden="true">C</span>
+      <div>
         <h1 className="header__title">Chirpy</h1>
-        <p className="header__tagline">Le réseau social qui tient en 5 jours.</p>
+        <p className="header__tagline">
+          {followingCount === 0
+            ? "Vous ne suivez encore personne."
+            : `Vous suivez ${followingCount} compte${followingCount > 1 ? "s" : ""}.`}
+        </p>
       </div>
-      <p className="header__following">
-        Vous suivez {followedCount} {followedCount > 1 ? "comptes" : "compte"}
-      </p>
     </div>
   );
 }
