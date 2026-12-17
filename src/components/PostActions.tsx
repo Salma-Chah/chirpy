@@ -1,28 +1,26 @@
-import { BookmarkIcon, CommentIcon, EditIcon, HeartIcon, TrashIcon } from "./icons";
+import { BookmarkIcon, EditIcon, HeartIcon, TrashIcon } from "./icons";
 import "./PostActions.css";
 
 interface PostActionsProps {
   likes: number;
-  comments: number;
   liked: boolean;
   favorited: boolean;
+  busy: boolean; // une mutation de la carte est en cours : on évite le double clic
   onToggleLike: () => void;
   onToggleFavorite: () => void;
-  onEdit?: () => void; // présent seulement sur les posts de l'utilisateur connecté
-  onDelete?: () => void; // présent seulement sur les posts de l'utilisateur connecté
-  isDeleting?: boolean;
+  onEdit?: () => void; // présents seulement sur les posts de l'utilisateur connecté
+  onDelete?: () => void;
 }
 
 export function PostActions({
   likes,
-  comments,
   liked,
   favorited,
+  busy,
   onToggleLike,
   onToggleFavorite,
   onEdit,
   onDelete,
-  isDeleting = false,
 }: PostActionsProps) {
   return (
     <div className="post-actions">
@@ -31,31 +29,30 @@ export function PostActions({
         className="post-actions__btn"
         aria-pressed={liked}
         aria-label={`J'aime, ${likes}`}
+        disabled={busy}
         onClick={onToggleLike}
       >
         <HeartIcon />
         <span>{likes}</span>
       </button>
-      <button type="button" className="post-actions__btn" aria-label={`${comments} commentaires`}>
-        <CommentIcon />
-        <span>{comments}</span>
-      </button>
       <button
         type="button"
         className="post-actions__btn"
         aria-pressed={favorited}
-        aria-label={favorited ? "Retirer des favoris" : "Ajouter aux favoris"}
+        aria-label="Favori"
+        disabled={busy}
         onClick={onToggleFavorite}
       >
         <BookmarkIcon />
       </button>
       {(onEdit || onDelete) && (
-        <div className="post-actions__owner">
+        <span className="post-actions__owner">
           {onEdit && (
             <button
               type="button"
               className="post-actions__btn"
               aria-label="Modifier ce post"
+              disabled={busy}
               onClick={onEdit}
             >
               <EditIcon />
@@ -66,13 +63,13 @@ export function PostActions({
               type="button"
               className="post-actions__btn post-actions__btn--danger"
               aria-label="Supprimer ce post"
-              disabled={isDeleting}
+              disabled={busy}
               onClick={onDelete}
             >
               <TrashIcon />
             </button>
           )}
-        </div>
+        </span>
       )}
     </div>
   );

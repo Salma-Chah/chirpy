@@ -18,17 +18,28 @@
   color: var(--c-text);
 }
 
-/* Chargement et erreur du fil */
+/* Jour 3 : chargement et erreur réseau */
 .feed-status {
-  padding: var(--space-5);
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-lg);
-  background: var(--c-surface);
+  padding: var(--space-6) var(--space-5);
   text-align: center;
   color: var(--c-text-muted);
 }
 
 .feed-status--error {
-  border-color: color-mix(in srgb, var(--c-error) 35%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
   color: var(--c-error);
+}
+
+.feed-status--error p {
+  margin: 0;
+}
+
+/* Jour 4 : compteur d'abonnements, déplacé de l'en-tête vers la barre latérale */
+.feed-following {
+  margin-bottom: var(--space-3);
+  font-size: 14px;
+  color: var(--c-text-muted);
 }

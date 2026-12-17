@@ -5,12 +5,13 @@ import { Field } from "./Field";
 import "./NewPostForm.css";
 
 interface NewPostFormProps {
-  onCreate: (content: string, onSuccess: () => void) => void;
-  isPending?: boolean;
+  // Jour 3 : la création part au serveur. La promesse dit si elle a réussi.
+  onCreate: (content: string) => Promise<unknown>;
+  pending: boolean;
   serverError?: string | null;
 }
 
-export function NewPostForm({ onCreate, isPending = false, serverError = null }: NewPostFormProps) {
+export function NewPostForm({ onCreate, pending, serverError }: NewPostFormProps) {
   const [content, setContent] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -20,22 +21,22 @@ export function NewPostForm({ onCreate, isPending = false, serverError = null }:
     remaining < 0 ? "post-form__counter is-over"
     : remaining <= 20 ? "post-form__counter is-warning"
     : "post-form__counter";
-  const displayedError = error ?? serverError;
 
   // C4 : une seule fonction de validation, appelée par le bouton ET par Ctrl+Entrée
   function submit() {
-    if (isPending) return;
     const res = PostSchema.safeParse({ content });
     if (!res.success) {
       setError(res.error.issues[0]?.message ?? "Erreur");
       return;
     }
+    if (pending) return; // Ctrl+Entrée pendant l'envoi : pas de doublon
     setError(null);
-    onCreate(res.data.content, () => {
-      setContent("");
-      setError(null);
-    });
+    onCreate(res.data.content)
+      .then(() => setContent("")) // on ne vide qu'en cas de succès : rien n'est perdu sinon
+      .catch(() => {}); // l'erreur est affichée via serverError
   }
+
+  const shownError = error ?? serverError ?? null;
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -51,26 +52,20 @@ export function NewPostForm({ onCreate, isPending = false, serverError = null }:
 
   return (
     <form className="post-form" onSubmit={handleSubmit} noValidate>
-      <Field
-        id="new-post"
-        label="Nouveau post"
-        hint="Ctrl + Entrée pour publier"
-        error={displayedError}
-      >
+      <Field id="new-post" label="Nouveau post" hint="Ctrl + Entrée pour publier" error={shownError}>
         <textarea
           id="new-post"
           className="post-form__input"
           placeholder="Quoi de neuf ?"
           rows={3}
           value={content}
-          disabled={isPending}
           onChange={(e) => {
             setContent(e.target.value);
             if (error) setError(null);
           }}
           onKeyDown={handleKeyDown}
-          aria-invalid={displayedError !== null}
-          aria-describedby={displayedError ? "new-post-error" : undefined}
+          aria-invalid={shownError !== null}
+          aria-describedby={shownError ? "new-post-error" : undefined}
         />
       </Field>
       <div className="post-form__footer">
@@ -78,12 +73,8 @@ export function NewPostForm({ onCreate, isPending = false, serverError = null }:
           {remaining}
           <span className="sr-only"> caractères restants</span>
         </span>
-        <button
-          type="submit"
-          className="btn btn--primary"
-          disabled={isPending || content.trim() === ""}
-        >
-          {isPending ? "Publication…" : "Poster"}
+        <button type="submit" className="btn btn--primary" disabled={pending || content.trim() === ""}>
+          {pending ? "Envoi…" : "Poster"}
         </button>
       </div>
     </form>

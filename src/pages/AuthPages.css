@@ -1,0 +1,76 @@
+/* Jour 4 : formulaires de connexion et d'inscription */
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 420px;
+  margin: var(--space-6) auto 0;
+  padding: var(--space-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-card__title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.auth-form__input {
+  width: 100%;
+  padding: 10px var(--space-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  background: var(--c-bg);
+  transition:
+    border-color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+.auth-form__input:focus {
+  border-color: var(--c-accent);
+  background: var(--c-surface);
+}
+
+.auth-form__input[aria-invalid="true"] {
+  border-color: var(--c-error);
+}
+
+.auth-form__error {
+  font-size: 14px;
+  color: var(--c-error);
+}
+
+.auth-card__footer {
+  font-size: 14px;
+  color: var(--c-text-muted);
+  text-align: center;
+}
+
+.auth-card__footer a,
+.not-found a {
+  color: var(--c-primary);
+  font-weight: 500;
+}
+
+/* Bonus 3 : page 404 */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+}
+
+.not-found__title {
+  font-size: 22px;
+  font-weight: 600;
+}

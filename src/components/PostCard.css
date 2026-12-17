@@ -52,28 +52,36 @@
   overflow-wrap: anywhere; /* coupe les URL et mots très longs */
 }
 
-/* --- Mode édition (E2) --- */
-.post-card__edit-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+/* --- Jour 3 : erreur serveur et mode édition --- */
+.post-card[aria-busy="true"] {
+  opacity: 0.6;
 }
 
-.post-card__edit-footer {
+.post-card__error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--c-error);
+}
+
+.post-edit {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: var(--space-3);
 }
 
-.post-card__edit-actions {
-  display: inline-flex;
-  align-items: center;
+.post-edit__footer {
+  display: flex;
+  justify-content: flex-end;
   gap: var(--space-2);
 }
 
-/* --- Erreur de suppression (E1) --- */
-.post-card__error {
-  font-size: 14px;
-  color: var(--c-error);
+/* Jour 4 : le nom de l'auteur est un lien vers son profil */
+a.post-card__name {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.post-card__name:hover {
+  color: var(--c-primary);
+  text-decoration: underline;
 }

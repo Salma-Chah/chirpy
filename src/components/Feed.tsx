@@ -4,23 +4,11 @@ import "./Feed.css";
 
 interface FeedProps {
   posts: Post[];
-  currentUsername: string;
-  onToggleLike: (postId: string) => void;
-  onToggleFavorite: (postId: string) => void;
-  onUpdate: (postId: string, content: string) => Promise<void>;
-  onDelete: (postId: string) => Promise<void>;
+  currentUserId: string | undefined; // undefined tant que /auth/me n'a pas répondu
   emptyMessage?: string;
 }
 
-export function Feed({
-  posts,
-  currentUsername,
-  onToggleLike,
-  onToggleFavorite,
-  onUpdate,
-  onDelete,
-  emptyMessage,
-}: FeedProps) {
+export function Feed({ posts, currentUserId, emptyMessage }: FeedProps) {
   if (posts.length === 0) {
     return (
       <div className="feed-empty">
@@ -32,19 +20,9 @@ export function Feed({
 
   return (
     <section className="feed" aria-label="Fil d'actualité">
-      {posts.map((post) => {
-        const isOwnPost = post.author.username === currentUsername;
-        return (
-          <PostCard
-            key={post.id}
-            post={post}
-            onToggleLike={() => onToggleLike(post.id)}
-            onToggleFavorite={() => onToggleFavorite(post.id)}
-            onUpdate={isOwnPost ? (content) => onUpdate(post.id, content) : undefined}
-            onDelete={isOwnPost ? () => onDelete(post.id) : undefined}
-          />
-        );
-      })}
+      {posts.map((post) => (
+        <PostCard key={post.id} post={post} isMine={post.author.id === currentUserId} />
+      ))}
     </section>
   );
 }

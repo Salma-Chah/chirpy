@@ -35,6 +35,15 @@
   align-self: start;
 }
 
+/* Jour 4 : pages sans barre latérale (connexion, profil…) */
+.layout--single {
+  grid-template-columns: minmax(0, 680px);
+  grid-template-areas:
+    "header"
+    "main";
+  justify-content: center;
+}
+
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);

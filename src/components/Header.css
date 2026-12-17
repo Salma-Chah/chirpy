@@ -27,3 +27,36 @@
   font-size: 14px;
   color: var(--c-text-muted);
 }
+
+/* Jour 4 : navigation poussée à droite */
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-left: auto;
+}
+
+.header__link {
+  color: var(--c-text-muted);
+  font-weight: 500;
+  text-decoration: none;
+  padding: var(--space-1) 0;
+  border-bottom: 2px solid transparent;
+  transition:
+    color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+
+.header__link:hover {
+  color: var(--c-primary);
+}
+
+/* Bonus 2 : lien de la page courante */
+.header__link.active {
+  color: var(--c-primary);
+  border-bottom-color: var(--c-primary);
+}
+
+.header__logo {
+  text-decoration: none;
+}

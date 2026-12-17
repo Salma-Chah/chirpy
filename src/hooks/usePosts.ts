@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiFetch } from "../api/client";
 import type { Post } from "../types";
 
+// Partie 3 — v2 : plus d'état, plus d'effet, plus d'AbortController.
 export function usePosts() {
   return useQuery({
     queryKey: ["posts"],

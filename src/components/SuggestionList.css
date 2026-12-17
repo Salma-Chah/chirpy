@@ -48,3 +48,14 @@
   font-size: 14px;
   color: var(--c-text-muted);
 }
+
+/* Jour 4 : le nom mène au profil */
+a.user-row__name {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.user-row__name:hover {
+  color: var(--c-primary);
+  text-decoration: underline;
+}

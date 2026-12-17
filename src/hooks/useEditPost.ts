@@ -2,15 +2,16 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiFetch } from "../api/client";
 import type { Post } from "../types";
 
-export interface UpdatePostVariables {
+interface EditPostInput {
   postId: string;
   content: string;
 }
 
-export function useUpdatePost() {
+// E2 — PATCH /posts/:id avec { content }. mutationFn ne reçoit qu'un argument : on passe un objet.
+export function useEditPost() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ postId, content }: UpdatePostVariables): Promise<Post> => {
+    mutationFn: async ({ postId, content }: EditPostInput): Promise<Post> => {
       const res = await apiFetch(`/posts/${postId}`, {
         method: "PATCH",
         body: JSON.stringify({ content }),

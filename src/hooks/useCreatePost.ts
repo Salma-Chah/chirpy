@@ -12,6 +12,7 @@ export function useCreatePost() {
       });
       return res.json();
     },
+    // ["posts"] devient périmée : TanStack Query la recharge, le fil se met à jour.
     onSuccess: () => qc.invalidateQueries({ queryKey: ["posts"] }),
   });
 }

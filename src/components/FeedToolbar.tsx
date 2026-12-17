@@ -1,25 +1,22 @@
 import "./FeedToolbar.css";
 
-// Tâches C1 (recherche), C2 (tri) et E3 (filtre favoris) : un composant contrôlé par App.
-export type SortMode = "recent" | "popular";
+// C1 (recherche) et C2 (tri) du jour 2, + E3 (filtre Favoris) du jour 3.
+export type SortMode = "recent" | "popular" | "favorites";
 
 interface FeedToolbarProps {
   query: string;
   onQueryChange: (query: string) => void;
   sort: SortMode;
   onSortChange: (sort: SortMode) => void;
-  favoritesOnly: boolean;
-  onToggleFavoritesOnly: () => void;
 }
 
-export function FeedToolbar({
-  query,
-  onQueryChange,
-  sort,
-  onSortChange,
-  favoritesOnly,
-  onToggleFavoritesOnly,
-}: FeedToolbarProps) {
+const MODES: { value: SortMode; label: string }[] = [
+  { value: "recent", label: "Récents" },
+  { value: "popular", label: "Populaires" },
+  { value: "favorites", label: "Favoris" },
+];
+
+export function FeedToolbar({ query, onQueryChange, sort, onSortChange }: FeedToolbarProps) {
   return (
     <div className="feed-toolbar">
       <div className="search">
@@ -34,30 +31,17 @@ export function FeedToolbar({
         />
       </div>
       <div className="segmented" role="group" aria-label="Trier et filtrer">
-        <button
-          type="button"
-          className="segmented__btn"
-          aria-pressed={sort === "recent"}
-          onClick={() => onSortChange("recent")}
-        >
-          Récents
-        </button>
-        <button
-          type="button"
-          className="segmented__btn"
-          aria-pressed={sort === "popular"}
-          onClick={() => onSortChange("popular")}
-        >
-          Populaires
-        </button>
-        <button
-          type="button"
-          className="segmented__btn"
-          aria-pressed={favoritesOnly}
-          onClick={onToggleFavoritesOnly}
-        >
-          Favoris
-        </button>
+        {MODES.map((m) => (
+          <button
+            key={m.value}
+            type="button"
+            className="segmented__btn"
+            aria-pressed={sort === m.value}
+            onClick={() => onSortChange(m.value)}
+          >
+            {m.label}
+          </button>
+        ))}
       </div>
     </div>
   );
